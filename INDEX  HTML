@@ -1,0 +1,327 @@
+!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HeartLink | Find Your Perfect Match</title>
+    <style>
+      :root {
+        --bg: #0f172a;
+        --panel: rgba(255,255,255,0.95);
+        --text: #0f172a;
+        --muted: #64748b;
+        --accent: #ec4899;
+        --accent-2: #8b5cf6;
+        --success: #10b981;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: Inter, "Segoe UI", Roboto, sans-serif;
+        background: linear-gradient(135deg, #1e293b 0%, #111827 100%);
+        color: white;
+        min-height: 100vh;
+      }
+
+      .page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+
+      .brand {
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 16px;
+        opacity: 0.9;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 24px;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+
+      .hero-card, .panel {
+        background: var(--panel);
+        color: var(--text);
+        border-radius: 24px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      }
+
+      .hero-card {
+        padding: 28px;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: #ffe4f2;
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 3vw, 3rem);
+        margin: 14px 0 10px;
+      }
+
+      .hero-card p {
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 18px;
+      }
+
+      .btn-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        border: 0;
+        padding: 12px 16px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: white;
+      }
+
+      .btn.secondary {
+        background: #f8fafc;
+        color: var(--text);
+      }
+
+      .stats {
+        display: grid;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .stat {
+        background: #f8fafc;
+        padding: 12px;
+        border-radius: 14px;
+        color: var(--muted);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.1rem;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+
+      .side-card {
+        padding: 20px;
+      }
+
+      .profile-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .profile {
+        background: #f8fafc;
+        border-radius: 16px;
+        padding: 16px;
+      }
+
+      .avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        display: grid;
+        place-items: center;
+        color: white;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .section-title {
+        font-size: 1.2rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0,1fr));
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+
+      .panel ul {
+        padding-left: 18px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      input, select {
+        padding: 12px 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        font-size: 1rem;
+      }
+
+      .success {
+        margin-top: 12px;
+        padding: 12px 14px;
+        background: #ecfdf5;
+        color: var(--success);
+        border-radius: 12px;
+        display: none;
+      }
+
+      @media (max-width: 860px) {
+        .hero, .cards {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <nav class="nav">
+        <div class="brand">HeartLink</div>
+        <div>
+          <a href="#about">About</a>
+          <a href="#join">Join</a>
+          <a href="#matches">Matches</a>
+        </div>
+      </nav>
+
+      <section class="hero">
+        <div class="hero-card">
+          <div class="eyebrow">New romance starts here</div>
+          <h1>Meet your next favorite person.</h1>
+          <p>HeartLink helps thoughtful people spark genuine connections through smart matching, warm conversation, and real chemistry.</p>
+          <div class="btn-row">
+            <a class="btn primary" href="#join">Create profile</a>
+            <a class="btn secondary" href="#matches">View featured matches</a>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>10k+</strong> curated profiles joined this month</div>
+            <div class="stat"><strong>92%</strong> report better dates within the first week</div>
+          </div>
+        </div>
+
+        <div class="hero-card side-card">
+          <div class="section-title">Featured matches</div>
+          <div class="profile-grid">
+            <div class="profile">
+              <div class="avatar">AM</div>
+              <strong>Amina</strong><br />
+              <span>29 • Traveler • Coffee lover</span>
+            </div>
+            <div class="profile">
+              <div class="avatar">JD</div>
+              <strong>Jason</strong><br />
+              <span>31 • Music • Sunset walks</span>
+            </div>
+            <div class="profile">
+              <div class="avatar">SL</div>
+              <strong>Sophia</strong><br />
+              <span>27 • Foodie • Book club</span>
+            </div>
+            <div class="profile">
+              <div class="avatar">MR</div>
+              <strong>Miles</strong><br />
+              <span>34 • Runner • Deep talks</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cards" id="about">
+        <div class="panel">
+          <div class="section-title">Why HeartLink</div>
+          <ul>
+            <li>Thoughtful matching based on values and lifestyle</li>
+            <li>Safe, friendly experience for meaningful conversations</li>
+            <li>Easy setup with profile prompts and modern design</li>
+          </ul>
+        </div>
+        <div class="panel" id="matches">
+          <div class="section-title">How it works</div>
+          <ul>
+            <li>Build a profile that feels like you</li>
+            <li>Browse compatible people nearby or globally</li>
+            <li>Start chats and plan your first date</li>
+          </ul>
+        </div>
+        <div class="panel" id="join">
+          <div class="section-title">Join the waitlist</div>
+          <form id="joinForm">
+            <input id="name" placeholder="Your name" required />
+            <input id="email" type="email" placeholder="Your email" required />
+            <select id="goal">
+              <option>Looking for friendship</option>
+              <option>Looking for romance</option>
+              <option>Curious to explore</option>
+            </select>
+            <button class="btn primary" type="submit">Join now</button>
+          </form>
+          <div class="success" id="successMessage">Thanks! Your profile is ready for the next matching wave.</div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const form = document.getElementById('joinForm');
+      const success = document.getElementById('successMessage');
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        success.textContent = `Thanks, ${name}! Your HeartLink profile is ready to go.`;
+        success.style.display = 'block';
+        form.reset();
+      });
+    </script>
+  </body>
+</html>
